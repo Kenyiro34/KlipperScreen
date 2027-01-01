@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-06-21 12:14-0300\n"
-"PO-Revision-Date: 2026-05-05 19:16+0000\n"
+"POT-Creation-Date: 2026-11-27 16:42-0300\n"
+"PO-Revision-Date: 2026-07-04 18:01+0000\n"
 "Last-Translator: Selim <technical50@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/klipperscreen/"
 "klipperscreen/tr/>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.17.1\n"
+"X-Generator: Weblate 2026.7.1.dev0\n"
 
 msgid "Main Menu"
 msgstr "Ana Menü"
@@ -124,6 +124,10 @@ msgstr "Kilitle"
 msgid "Menu"
 msgstr "Menü"
 
+#, fuzzy
+msgid "Appearance"
+msgstr "Görünüm"
+
 msgid "Icon Theme"
 msgstr "Simge Teması"
 
@@ -132,6 +136,9 @@ msgstr "Arayüzün nasıl göründüğünü değiştirir"
 
 msgid "(default)"
 msgstr "(varsayılan)"
+
+msgid "Printing"
+msgstr "Yazdırılıyor"
 
 msgid "Estimated Time Method"
 msgstr "Tahmini Zaman Metodu"
@@ -151,6 +158,10 @@ msgstr "Kullanılan Filament"
 msgid "Slicer"
 msgstr "Dilimleme"
 
+#, fuzzy
+msgid "Display"
+msgstr "Ekran"
+
 msgid "Screen Power Off Time"
 msgstr "Ekran kapatma zamanı"
 
@@ -159,9 +170,6 @@ msgstr "Ekranın kararması veya kapanması için zaman aşımı"
 
 msgid "Never"
 msgstr "Asla"
-
-msgid "Printing"
-msgstr "Yazdırılıyor"
 
 msgid "Timeout for screen black-out or power-off during printing"
 msgstr "Yazdırma sırasında ekranın kararması veya kapanması için zaman aşımı"
@@ -173,10 +181,12 @@ msgid "Disable for 12hs with am / pm"
 msgstr "12 saat boyunca am / pm ile devre dışı bırakın"
 
 #, fuzzy
+msgid "Behaviour"
+msgstr "Davranış"
+
 msgid "Action bar Shortcut"
 msgstr "Eylem çubuğu Kısayolu"
 
-#, fuzzy
 msgid "LEDs"
 msgstr "LED'ler"
 
@@ -206,6 +216,42 @@ msgstr "Acil Durdurmayı Onaylayın"
 
 msgid "Asks for confirmation before stopping"
 msgstr "Durmadan önce onay için sorar"
+
+#, fuzzy
+msgid "Shutdown Action"
+msgstr "Kapatma Eylemi"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and shuts down the selected target. Always asks while "
+"printing"
+msgstr ""
+"Onayı atlar ve seçili hedefi kapatır. Yazdırma sırasında her zaman sorar."
+
+#, fuzzy
+msgid "Ask"
+msgstr "Sor"
+
+msgid "Host"
+msgstr "Sunucu"
+
+msgid "Printer"
+msgstr "Yazıcı"
+
+msgid "Both"
+msgstr "İkisi de"
+
+#, fuzzy
+msgid "Restart Action"
+msgstr "İşlemi Yeniden Başlat"
+
+#, fuzzy
+msgid ""
+"Skips the confirmation and restarts the selected target. Always asks while "
+"printing"
+msgstr ""
+"Onayı atlar ve seçili hedefi yeniden başlatır. Yazdırma sırasında her zaman "
+"sorar."
 
 msgid "Hide sensors in Temp."
 msgstr "Sıcaklıktaki sensörleri gizleyin."
@@ -249,11 +295,9 @@ msgstr "İmleci göster"
 msgid "For mouse control or to verify touchscreen accuracy"
 msgstr "Fare yada dokunmatik ekranın kesinliğini doğrulamak için"
 
-#, fuzzy
 msgid "Screen wake delay"
 msgstr "Ekran uyandırma gecikmesi"
 
-#, fuzzy
 msgid "Helps to prevent unwanted touchs during screen wake up"
 msgstr "Ekran uyanırken istenmeyen dokunmaları önlemeye yardımcı olur"
 
@@ -261,6 +305,24 @@ msgid "second"
 msgid_plural "seconds"
 msgstr[0] "saniye"
 msgstr[1] "saniyeler"
+
+#, fuzzy
+msgid "Others"
+msgstr "Diğerleri"
+
+#, fuzzy
+msgid "Enable Add-ons"
+msgstr "Eklentileri Aç"
+
+#, fuzzy
+msgid ""
+"Runs third-party code from the addons folder at startup. Add-ons are not "
+"provided or reviewed by the KlipperScreen developers. Takes effect after a "
+"restart."
+msgstr ""
+"Başlangıçta eklenti klasöründen üçüncü taraf kodları çalıştırır. Eklentiler "
+"KlipperScreen geliştiricileri tarafından sağlanmaz veya incelenmez. Yeniden "
+"başlatmadan sonra etkin olur."
 
 msgid "Invert X"
 msgstr "X Ters çevir"
@@ -290,6 +352,41 @@ msgid_plural "minutes"
 msgstr[0] "dakika"
 msgstr[1] "dakikalar"
 
+msgid "Invalid password"
+msgstr "Geçersiz şifre"
+
+msgid "Insufficient privileges"
+msgstr "Yetersiz yetkilendirmeler"
+
+#, fuzzy, python-format
+msgid "%s is not managed by NetworkManager"
+msgstr "%s NetworkManager tarafından yönetilmiyor"
+
+#, fuzzy
+msgid "Scan timed out"
+msgstr "Tarama zaman aşımı"
+
+msgid "Network not found"
+msgstr "Ağ bulunamadı"
+
+#, fuzzy
+msgid "Connection timed out"
+msgstr "Bağlantı zaman aşımına uğradı"
+
+msgid "Connection failed"
+msgstr "Bağlantı başarısız oldu"
+
+#, fuzzy
+msgid "Invalid network name"
+msgstr "Geçersiz ağ adı"
+
+#, fuzzy
+msgid "Invalid security type"
+msgstr "Geçersiz güvenlik türü"
+
+msgid "Network disconnected"
+msgstr "Ağ bağlantısı kesildi"
+
 msgid "Temperature too low to extrude"
 msgstr "Sıcaklık ekstrüzyon için çok düşük"
 
@@ -307,23 +404,15 @@ msgid_plural "days"
 msgstr[0] "gün"
 msgstr[1] "günler"
 
-msgid "Network not found"
-msgstr "Ağ bulunamadı"
-
 msgid "Unknown security type"
 msgstr "Bilinmeyen güvenlik türü"
-
-msgid "Insufficient privileges"
-msgstr "Yetersiz yetkilendirmeler"
-
-msgid "Invalid password"
-msgstr "Geçersiz şifre"
 
 msgid "Couldn't add network"
 msgstr "Ağ eklenemedi"
 
-msgid "Failed to delete connection"
-msgstr "Bağlantı silinemedi"
+#, fuzzy
+msgid "Failed to delete"
+msgstr "Silinemedi"
 
 msgid "Starting WiFi Association"
 msgstr "WiFi Bağlantısı başlatılıyor"
@@ -337,16 +426,9 @@ msgstr "IP adresi alınıyor"
 msgid "Network connected"
 msgstr "Ağa bağlandı"
 
-msgid "Network disconnected"
-msgstr "Ağ bağlantısı kesildi"
-
-msgid "Connection failed"
-msgstr "Bağlantı başarısız oldu"
-
 msgid "No mesh has been loaded"
 msgstr "Herhangi bir haritalandırma yüklenmedi"
 
-#, fuzzy
 msgid "Invalid Number"
 msgstr "Geçersiz Sayı"
 
@@ -398,6 +480,10 @@ msgstr "Kalibre et"
 msgid "Clear"
 msgstr "Temizle"
 
+#, fuzzy
+msgid "None"
+msgstr "Yok"
+
 msgid "Profile Name:"
 msgstr "Profil ismi:"
 
@@ -406,6 +492,14 @@ msgstr "Kaydet"
 
 msgid "Calibrating"
 msgstr "Kalibre Ediliyor"
+
+#, fuzzy, python-format
+msgid "Overwrite %(target)s mesh profile with %(source)s?"
+msgstr "%(target)s mesh profilini %(source)s ile üzerine yaz?"
+
+#, fuzzy
+msgid "Delete mesh profile?"
+msgstr "Mesh profilini silinsin mi?"
 
 msgid "WebRTC is not supported by the backend trying Stream"
 msgstr "WebRTC, Stream deneyin tarafından desteklenmez"
@@ -518,8 +612,13 @@ msgstr "g"
 msgid "Nozzle diameter"
 msgstr "Nozzle ölçüsü"
 
-msgid "Last Duration"
-msgstr "Son Süre"
+#, fuzzy
+msgid ""
+"\n"
+"Last Duration"
+msgstr ""
+"\n"
+"Son Süre"
 
 msgid "Rename/Move:"
 msgstr "Yeniden Adlandır/Taşı:"
@@ -692,6 +791,10 @@ msgstr "PID kalibrasyonu başlatın:"
 msgid "It may take more than 5 minutes depending on the heater power."
 msgstr "Isıtıcı gücüne bağlı olarak 5 dakikadan fazla sürebilir."
 
+#, fuzzy
+msgid "Initiate an MPC calibration for:"
+msgstr "MPC kalibrasyonu için başlat:"
+
 msgid "Temp (°C)"
 msgstr "Sıcaklık (°C)"
 
@@ -722,31 +825,34 @@ msgstr "Sadece paneli taşımak için"
 msgid "Z Speed (mm/s)"
 msgstr "Z Hızı (mm/s)"
 
-#, fuzzy
 msgid "Advanced Move"
 msgstr "Gelişmiş Hareket"
 
-#, fuzzy
 msgid "Query Endstops"
 msgstr "Endstop'ları Sorgula"
 
-#, fuzzy
 msgid "Invalid position"
 msgstr "Geçersiz konum"
-
-msgid "Failed to initialize"
-msgstr "Başlatılamadı"
 
 msgid "Interface"
 msgstr "Arayüz"
 
 #, fuzzy
-msgid "No network devices have been found"
-msgstr "Hiçbir ağ cihazı bulunamadı"
+msgid "Add Network"
+msgstr "Ağ Ekle"
+
+msgid "Failed to initialize"
+msgstr "Başlatılamadı"
 
 #, fuzzy
+msgid "This panel needs NetworkManager and its GObject introspection bindings"
+msgstr "Bu panel NetworkManager ve GObject introspection bindings gerektirir"
+
 msgid "No network devices available"
 msgstr "Mevcut ağ cihazı yok"
+
+msgid "Hostname"
+msgstr "Ana bilgisayar adı"
 
 msgid "Connected"
 msgstr "Bağlandı"
@@ -770,12 +876,24 @@ msgstr "Ağı kaldır"
 msgid "User"
 msgstr "Kullanıcı"
 
+#, fuzzy
+msgid "Hidden network"
+msgstr "Gizli ağ"
+
+#, fuzzy
+msgid "Network name (SSID)"
+msgstr "Ağ adı (SSID)"
+
+#, fuzzy
+msgid "Open"
+msgstr "Aç"
+
 #, python-format
 msgid "Connecting to %s"
 msgstr "%s'e Bağlanılıyor"
 
-msgid "Hostname"
-msgstr "Ana bilgisayar adı"
+msgid "No network devices have been found"
+msgstr "Hiçbir ağ cihazı bulunamadı"
 
 msgid "Notification log empty"
 msgstr "Geçmiş bildirim yok"
@@ -810,6 +928,10 @@ msgstr "İleri İtme Ekstra Uzunluk"
 msgid "Unretract Speed"
 msgstr "İleri itme Hızı"
 
+#, fuzzy
+msgid "System language"
+msgstr "Sistem dili"
+
 msgid "Printer Connections"
 msgstr "Yazıcı Bağlantıları"
 
@@ -827,15 +949,6 @@ msgstr "Sistemi kapatmak istediğinizden emin misiniz?"
 
 msgid "Accept"
 msgstr "Kabul et"
-
-msgid "Host"
-msgstr "Sunucu"
-
-msgid "Printer"
-msgstr "Yazıcı"
-
-msgid "Both"
-msgstr "İkisi de"
 
 msgid "Initializing printer..."
 msgstr "Yazıcı başlatılıyor..."
@@ -858,85 +971,66 @@ msgstr "Tekrar dene"
 msgid "Power On Printer"
 msgstr "Yazıcıyı aç"
 
-#, fuzzy
 msgid "Spool editor"
-msgstr "İplik düzenleyici"
+msgstr "Makara düzenleyici"
 
-#, fuzzy
 msgid "No spool selected"
-msgstr "Seçili iplik yok"
+msgstr "Seçili Makara yok"
 
-#, fuzzy
 msgid "Measured weight"
 msgstr "Ölçülen ağırlık"
 
-#, fuzzy
 msgid "Remaining weight"
 msgstr "Kalan ağırlık"
 
-#, fuzzy
 msgid "Initial weight"
 msgstr "İlk ağırlık"
 
-#, fuzzy
 msgid "Empty weight"
 msgstr "Boş ağırlık"
 
-#, fuzzy
 msgid "Invalid weight"
 msgstr "Geçersiz ağırlık"
 
-#, fuzzy
 msgid "Restore"
 msgstr "Geri yükle"
 
-#, fuzzy
 msgid "No"
 msgstr "Hayır"
 
-#, fuzzy
 msgid "Yes"
 msgstr "Evet"
 
-#, fuzzy
 msgid "Vendor"
 msgstr "Satıcı"
 
 msgid "Material"
 msgstr "Malzeme"
 
-#, fuzzy
 msgid "Used"
 msgstr "Kullanılan"
 
-#, fuzzy
 msgid "Location"
 msgstr "Konum"
 
 msgid "Archived"
 msgstr "Arşivlenen"
 
-#, fuzzy
 msgid "Price"
 msgstr "Fiyat"
 
-#, fuzzy
 msgid "Comment"
 msgstr "Yorum"
 
-#, fuzzy
 msgid "Measured weight is below empty spool weight"
 msgstr "Ölçülen ağırlık, boş makara ağırlığının altındadır"
 
-#, fuzzy
 msgid "Value must be positive"
 msgstr "Değer pozitif olmalıdır"
 
-#, fuzzy
 msgid "Error updating filament weight"
 msgstr "İplik ağırlığı güncellenirken hata oluştu"
 
-#, fuzzy
 msgid "Filament weight updated"
 msgstr "İplik ağırlığı güncellendi"
 
@@ -946,7 +1040,6 @@ msgstr "ID"
 msgid "Filter"
 msgstr "Filtre"
 
-#, fuzzy
 msgid "Remaining length"
 msgstr "Kalan uzunluk"
 
@@ -965,15 +1058,12 @@ msgstr "Etkin makara ayar hatası"
 msgid "No info available"
 msgstr "Bilgi yok"
 
-#, fuzzy
 msgid "Disk"
 msgstr "Disk"
 
-#, fuzzy
 msgid "Cores"
 msgstr "Çekirdekler"
 
-#, fuzzy
 msgid "IP Address"
 msgstr "IP Adresi"
 
@@ -1007,7 +1097,6 @@ msgstr "Güncellemeler kontrol ediliyor, lütfen bekleyin..."
 msgid "Not working or not configured"
 msgstr "Çalışmamakta veya konfigre edilmemiş"
 
-#, fuzzy
 msgid "Are you sure?"
 msgstr "Emin misiniz?"
 
@@ -1075,7 +1164,6 @@ msgstr "Nozzle indir"
 msgid "Abort"
 msgstr "İptal et"
 
-#, fuzzy
 msgid "Calibration commands not available yet"
 msgstr "Kalibrasyon komutları henüz mevcut değil"
 
@@ -1094,11 +1182,9 @@ msgstr "Minimum:"
 msgid "System:"
 msgstr "Sistem:"
 
-#, fuzzy
 msgid "Waiting connection closure"
 msgstr "Bağlantı kapanışı bekleniyor"
 
-#, fuzzy
 msgid "Initializing KlipperScreen"
 msgstr "KlipperScreen başlatılıyor"
 
@@ -1108,11 +1194,9 @@ msgstr "Yardım isterken KlipperScreen.log dosyasını sağlayın.\n"
 msgid "Close"
 msgstr "Kapat"
 
-#, fuzzy
 msgid "DPMS has failed and has been disabled"
 msgstr "DPMS başarısız oldu ve devre dışı bırakıldı"
 
-#, fuzzy
 msgid "Moonraker Connected"
 msgstr "Moonraker Bağlandı"
 
@@ -1138,16 +1222,33 @@ msgid "Klipper has shutdown"
 msgstr "Klipper Kapandı"
 
 #, fuzzy
+msgid "Add-on loaded"
+msgid_plural "Add-ons loaded"
+msgstr[0] "Eklenti yüklendi"
+msgstr[1] "Eklentiler yüklendi"
+
+#, fuzzy
+msgid "Add-on failed to load"
+msgid_plural "Add-ons failed to load"
+msgstr[0] "Add-on yüklenemedi"
+msgstr[1] "Eklentiler yüklenemedi"
+
+#, fuzzy
+msgid "Powering on:"
+msgstr "Güç veriyor:"
+
+#, fuzzy
+msgid "Powering off:"
+msgstr "Kapatılıyor:"
+
 msgid "Waiting for Moonraker connection to close"
 msgstr "Moonraker bağlantısının kapanması bekleniyor"
 
 msgid "Moonraker: connected"
 msgstr "Moonraker: bağlandı"
 
-#, fuzzy
 msgid "Initializing Klipper Connection"
 msgstr "Klipper Bağlantısı başlatılıyor"
 
-#, fuzzy
 msgid "Klipper not responding after multiple attempts"
 msgstr "Birden fazla denemeden sonra Klipper yanıt vermiyor"

@@ -10,6 +10,7 @@ from datetime import datetime
 from gi.repository import Gdk, GdkPixbuf, GLib, GObject, Gtk, Pango
 
 from ks_includes.screen_panel import ScreenPanel
+from ks_includes.svg_gradient import apply_filament_gradient, filament_colors_from_dict
 from ks_includes.widgets.combo import ComboBoxPlus
 
 try:
@@ -19,6 +20,8 @@ except ImportError:
 
 
 def format_date(date):
+    if not date:
+        return ""
     if date.endswith("Z"):
         date = f"{date[:-1]}+00:00"
 
@@ -52,6 +55,8 @@ class SpoolmanVendor:
 class SpoolmanFilament:
     article_number: str
     color_hex: str
+    multi_color_hexes: str
+    multi_color_direction: str
     comment: str
     density: float
     diameter: float
@@ -78,6 +83,7 @@ class SpoolmanFilament:
 class SpoolmanSpool(GObject.GObject):
     archived: bool
     id: int
+    price: float = None
     remaining_length: float
     remaining_weight: float
     used_length: float
@@ -113,6 +119,10 @@ class SpoolmanSpool(GObject.GObject):
         return " - ".join(parts) if parts else self.filament.name
 
     @property
+    def _filament_colors(self):
+        return filament_colors_from_dict(vars(self.filament) if self.filament else None)
+
+    @property
     def icon(self):
         if self._icon is None:
             if SpoolmanSpool._spool_icon is None:
@@ -124,11 +134,9 @@ class SpoolmanSpool(GObject.GObject):
                     _spool_icon_path = os.path.join(klipperscreendir, "styles", "spool.svg")
                 SpoolmanSpool._spool_icon = pathlib.Path(_spool_icon_path).read_text()
 
+            svg = apply_filament_gradient(SpoolmanSpool._spool_icon, self._filament_colors)
             loader = GdkPixbuf.PixbufLoader()
-            color = self.filament.color_hex if hasattr(self.filament, "color_hex") else "000000"
-            loader.write(
-                SpoolmanSpool._spool_icon.replace("var(--filament-color)", f"#{color}").encode()
-            )
+            loader.write(svg.encode())
             loader.close()
             self._icon = loader.get_pixbuf()
         return self._icon
@@ -178,6 +186,9 @@ class Panel(ScreenPanel):
             self.timeFormat = "%Y-%m-%d %I:%M %p"
         self.active_spool_id = None
         SpoolmanSpool.theme_path = screen.theme
+        # The icon SVG is cached at class level; drop it so a theme switch
+        # (which reinitializes this panel) picks up the new theme's spool.svg.
+        SpoolmanSpool._spool_icon = None
         GObject.type_register(SpoolmanSpool)
         self._filters = {}
         self._model = Gtk.TreeStore(SpoolmanSpool.__gtype__)
@@ -275,8 +286,11 @@ class Panel(ScreenPanel):
         text_renderer.set_property("ellipsize", Pango.EllipsizeMode.END)
         pixbuf_renderer = Gtk.CellRendererPixbuf(xpad=5, ypad=5)
         checkbox_renderer = Gtk.CellRendererToggle()
-        column_id = Gtk.TreeViewColumn(cell_renderer=text_renderer)
-        column_id.set_cell_data_func(text_renderer, self._set_cell_id)
+        # Ensure id column does not ellipsize text
+        id_renderer = Gtk.CellRendererText()
+
+        column_id = Gtk.TreeViewColumn(cell_renderer=id_renderer)
+        column_id.set_cell_data_func(id_renderer, self._set_cell_id)
         column_id.set_sort_column_id(0)
 
         column_icon = Gtk.TreeViewColumn(cell_renderer=pixbuf_renderer)
@@ -404,6 +418,11 @@ class Panel(ScreenPanel):
             result += f"{_('Comment')}:<b> {spool.comment}</b>\n"
         if spool.last_used:
             result += f"{_('Used')}:<b> {spool.last_used.astimezone():{self.timeFormat}}</b>\n"
+        price = getattr(spool, "price", None)
+        if price is None and getattr(spool.filament, "price", None) is not None:
+            price = spool.filament.price
+        if price is not None:
+            result += f"{_('Price')}: <b>{float(price):.2f}</b>\n"
         if hasattr(spool, "remaining_weight"):
             result += f"{_('Remaining weight')}: <b>{round(spool.remaining_weight, 2)} g</b>\n"
         if hasattr(spool, "remaining_length"):
@@ -485,7 +504,7 @@ class Panel(ScreenPanel):
         )
 
     def _load_spools_cb(self, spools):
-        if not spools:
+        if spools is None:
             self._screen.show_popup_message(_("Error trying to fetch spools"))
             return
         self._model.clear()

@@ -6,6 +6,7 @@ import pathlib
 import gi
 
 gi.require_version("Gtk", "3.0")
+gi.require_version("GdkPixbuf", "2.0")
 from datetime import datetime
 from math import log
 
@@ -14,7 +15,9 @@ import subprocess
 from gi.repository import GdkPixbuf, Gio, GLib, Gtk, Pango
 from jinja2 import Environment
 
+from ks_includes.functions import pad_number
 from ks_includes.screen_panel import ScreenPanel
+from ks_includes.svg_gradient import apply_filament_gradient, filament_colors_from_dict
 
 try:
     import psutil
@@ -39,7 +42,7 @@ class BasePanel(ScreenPanel):
         self.titlebar_labels = {}
         self.titlebar_populated = False
         self.spoolman_low_limit = 20
-        self.spoolman_current_color = None
+        self.spoolman_current_colors = None
         self.current_extruder = None
         self.last_usage_report = datetime.now()
         self.usage_report = 0
@@ -218,12 +221,34 @@ class BasePanel(ScreenPanel):
                 size = self._gtk.img_scale * self.abscale * 1.4
             button.set_image(self._gtk.Image(name, size, size))
 
+        self.reload_titlebar_icons()
+
         self.battery_icons = self.load_battery_icons()
         self.battery_percentage()
 
-    def get_spoolman_icon_pixbuf(self, color=None):
-        if not color:
-            self.get_active_spoolman_color()
+    def reload_titlebar_icons(self):
+        # Temperature icons next to the titlebar labels: replace them so the
+        # new theme's artwork is picked up without rebuilding the whole bar.
+        img_size = self._gtk.img_scale * self.bts
+        for key in list(self.titlebar_labels):
+            if not key.endswith("_box"):
+                continue
+            device = key[: -len("_box")]
+            box = self.titlebar_labels[key]
+            children = box.get_children()
+            if children and isinstance(children[0], Gtk.Image):
+                icon = self.get_icon(device, img_size)
+                if icon is not None:
+                    box.remove(children[0])
+                    box.pack_start(icon, False, False, 3)
+                    box.reorder_child(icon, 0)
+                    box.show_all()
+        # Spoolman icon: re-render from the (new) theme's spool.svg
+        self.labels["spoolman_icon"].set_from_pixbuf(self.get_spoolman_icon_pixbuf())
+
+    def get_spoolman_icon_pixbuf(self, colors=None):
+        if not colors:
+            colors = self.get_active_spoolman_colors()
         klipperscreendir = pathlib.Path(__file__).parent.resolve().parent
         icon_path = os.path.join(
             klipperscreendir, "styles", self._screen.theme, "images", "spool.svg"
@@ -233,7 +258,7 @@ class BasePanel(ScreenPanel):
             icon_path = os.path.join(klipperscreendir, "styles", "spool.svg")
         try:
             svg = pathlib.Path(icon_path).read_text(encoding="utf-8")
-            svg = svg.replace("var(--filament-color)", f"#{color}")
+            svg = apply_filament_gradient(svg, colors)
             stream = Gio.MemoryInputStream.new_from_data(svg.encode(), None)
             pixbuf = GdkPixbuf.Pixbuf.new_from_stream_at_scale(
                 stream,
@@ -248,20 +273,15 @@ class BasePanel(ScreenPanel):
             logging.error(f"Couldn't load spoolman icon: {e}")
             return self._gtk.PixbufFromIcon("spool", icon_size, icon_size)
 
-    def get_active_spoolman_color(self):
-        default_color = "000000"
+    def get_active_spoolman_colors(self):
         if (
             self._printer is None
             or not self._printer.active_spool
             or "filament" not in self._printer.active_spool
             or not self._printer.active_spool["filament"]
         ):
-            return default_color
-        filament = self._printer.active_spool["filament"]
-        color = filament.get("color_hex")
-        if isinstance(color, str):
-            return color.strip().lstrip("#") or default_color
-        return default_color
+            return filament_colors_from_dict(None)
+        return filament_colors_from_dict(self._printer.active_spool["filament"])
 
     def show_titlebar_items(self):
         if self.titlebar_populated:
@@ -391,7 +411,8 @@ class BasePanel(ScreenPanel):
     def set_spoolman_refresh(self):
         if self.spoolman_update is None:
             rate = self._config.get_config().getfloat("spoolman", "sync_rate", fallback=20)
-            self.spoolman_update = GLib.timeout_add_seconds(int(rate), self.fetch_spoolman)
+            # 0 or negative would create an immediate/busy timeout loop; 1s minimum
+            self.spoolman_update = GLib.timeout_add_seconds(max(1, int(rate)), self.fetch_spoolman)
 
     def get_printer_state(self):
         printing = self._printer and self._printer.state in {"printing", "paused"}
@@ -440,10 +461,10 @@ class BasePanel(ScreenPanel):
         remaining_weight = self._printer.active_spool["remaining_weight"]
         self.labels["spoolman_weight"].set_label(f"{round(remaining_weight):.0f} g")
         self.update_spoolman_alert_visuals(remaining_weight <= self.spoolman_low_limit)
-        color = self.get_active_spoolman_color()
-        if color != self.spoolman_current_color:
-            self.labels["spoolman_icon"].set_from_pixbuf(self.get_spoolman_icon_pixbuf(color))
-            self.spoolman_current_color = color
+        colors = self.get_active_spoolman_colors()
+        if colors != self.spoolman_current_colors:
+            self.labels["spoolman_icon"].set_from_pixbuf(self.get_spoolman_icon_pixbuf(colors))
+            self.spoolman_current_colors = colors
 
     def fetch_spoolman(self):
         if (
@@ -530,7 +551,8 @@ class BasePanel(ScreenPanel):
                             "error trying to show the updater button the dialog might be closed"
                         )
                         self._screen.state.updating = False
-                        for dialog in self._screen.dialogs:
+                        self.update_dialog = None
+                        for dialog in list(self._screen.dialogs):
                             self._gtk.remove_dialog(dialog)
             return
         if action != "notify_status_update" or self._printer is None:
@@ -549,7 +571,7 @@ class BasePanel(ScreenPanel):
                     elif self.titlebar_name_type == "short":
                         name = device.split()[1] if len(device.split()) > 1 else device
                         name = f"{name[:1].upper()}: "
-                self.titlebar_labels[device].set_label(f"{name}{temp:.0f}°")
+                self.titlebar_labels[device].set_label(f"{name}{pad_number(temp, 3)}°")
 
         if (
             self.current_extruder
@@ -598,7 +620,10 @@ class BasePanel(ScreenPanel):
     def update_shortcut(self, target):
         self.shortcut["panel"] = target
         self.shortcut["icon"] = self._get_shortcut_icon(target)
-        pixbuf = self.control["shortcut"].get_image().get_pixbuf()
+        image = self.control["shortcut"].get_image()
+        pixbuf = image.get_pixbuf() if image is not None else None
+        if pixbuf is None:
+            return
         self.control["shortcut"].set_image(
             self._gtk.Image(self.shortcut["icon"], pixbuf.get_width(), pixbuf.get_height())
         )
@@ -650,7 +675,10 @@ class BasePanel(ScreenPanel):
         else:
             icon = "notifications"
         self.shortcut["icon"] = icon
-        pixbuf = self.control["shortcut"].get_image().get_pixbuf()
+        image = self.control["shortcut"].get_image()
+        pixbuf = image.get_pixbuf() if image is not None else None
+        if pixbuf is None:
+            return
         self.control["shortcut"].set_image(
             self._gtk.Image(icon, pixbuf.get_width(), pixbuf.get_height())
         )
@@ -725,7 +753,7 @@ class BasePanel(ScreenPanel):
             self.labels["battery_icon"].set_from_pixbuf(
                 self.get_battery_icon(battery.percent, battery.power_plugged)
             )
-            self.labels["battery"].set_text(f"{battery.percent:.0f}%")
+            self.labels["battery"].set_text(f"{pad_number(battery.percent, 3)}%")
             self.control["battery_box"].show()
             return True
         else:
@@ -758,7 +786,7 @@ class BasePanel(ScreenPanel):
                 low_limit = self._config.get_config().getfloat(
                     "spoolman", "spool_low_limit", fallback=20.0
                 )
-            self.spoolman_low_limit = low_limit
+            self.spoolman_low_limit = max(0.0, low_limit)
         else:
             self.titlebar_items = []
             ScreenPanel.hidden_sensors = []
@@ -797,6 +825,7 @@ class BasePanel(ScreenPanel):
             self.close_update_timer = None
         self._screen.state.updating = False
         self._gtk.remove_dialog(dialog)
+        self.update_dialog = None
         self._screen._menu_go_back(home=True)
 
     def unblock_update_dialog(self):
@@ -807,13 +836,19 @@ class BasePanel(ScreenPanel):
             self.close_update_timer = None
         return False
 
-    def close_update_dialog(self, *args):
-        if self.update_dialog.close_blocked:
+    def close_update_dialog(self, *args, force=False):
+        if self.update_dialog is None:
+            return
+        if not force and self.update_dialog.close_blocked:
             logging.debug("Update dialog close is blocked by safety timer")
             return
+        if self.close_update_timer is not None:
+            GLib.source_remove(self.close_update_timer)
+            self.close_update_timer = None
         logging.info("Closing update dialog")
         if self.update_dialog in self._screen.dialogs:
             self._screen.dialogs.remove(self.update_dialog)
         self._screen.state.updating = False
+        self.update_dialog.destroy()
         self.update_dialog = None
         self._screen._menu_go_back(home=True)
